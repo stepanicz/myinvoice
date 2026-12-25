@@ -164,6 +164,9 @@ final class Routes
         $app->get    ('/api/public/approval/{token:[a-f0-9]{32,128}}',          PublicApprovalGetAction::class);
         $app->post   ('/api/public/approval/{token:[a-f0-9]{32,128}}/decide',   PublicApprovalDecideAction::class);
 
+        // Účetní program: vystavené faktury jednoho dodavatele, jen čtení (bez session, klíč v hlavičce)
+        $app->get    ('/api/public/ucetnictvi/faktury', \MyInvoice\Action\Invoice\AccountingExportAction::class);
+
         // Dashboard
         $app->get ('/api/dashboard/summary',        SummaryAction::class);
 
