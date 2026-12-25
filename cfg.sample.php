@@ -197,6 +197,14 @@ return [
         'cc_supplier_on_approval'          => true,  // BCC dodavateli u první žádosti o schválení (audit)
         'cc_supplier_on_approval_reminder' => true,  // BCC dodavateli u schvalovacích upomínek (audit)
     ],
+    'accounting_export' => [
+        // Přístup účetního programu: GET /api/public/ucetnictvi/faktury, jen čtení, klíč v hlavičce
+        // X-Ucetnictvi-Key. Prázdné = vypnuto. Sem patří jen otisk klíče, nikdy klíč sám:
+        //   openssl rand -hex 32          (klíč, uloží se v účetním programu)
+        //   printf %s KLIC | sha256sum    (otisk, patří sem)
+        'key_sha256'  => '',
+        'supplier_ic' => '',                         // IČO jediného dodavatele, jehož faktury se vydají
+    ],
     'ip_allowlist' => [
         // Volitelný IP firewall na úrovni aplikace (mimo Apache/IIS).
         'enabled' => false,                          // true = blokovat mimo allow seznam

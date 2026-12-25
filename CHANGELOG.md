@@ -22,6 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Účetní program: vystavené faktury ke čtení.** `GET /api/public/ucetnictvi/faktury`
+  (hlavička `X-Ucetnictvi-Key`) vydá doklady jednoho dodavatele jako seznam (i se
+  stornovanými) a platné jako Pohoda XML. Zapíná se v `cfg.php` sekcí
+  `accounting_export` (otisk klíče, IČO); bez ní adresa neexistuje.
+
 - **ISDOC příloha v PDF faktury.** `InvoicePdfRenderer` embeduje ISDOC 6.0.2 XML
   jako přílohu PDF (PDF/A-3 associated file) pro daňové doklady (`invoice`,
   `credit_note`) — příjemce může extrahovat `.isdoc` pro automatický import do
